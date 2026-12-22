@@ -2,20 +2,156 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Adydem — Coming Soon</title>
-    <meta name="description" content="Adydem — built on Replit. Update this description to reflect the app." />
-    <meta name="robots" content="index, follow" />
-    <meta property="og:title" content="Adydem" />
-    <meta property="og:description" content="Adydem — built on Replit. Update this description to reflect the app." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Adydem" />
-    <meta name="twitter:description" content="Adydem — built on Replit. Update this description to reflect the app." />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content="Adydem — Coming Soon." />
+    <link rel="icon" type="image/png" href="./adydem-logo.png" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+        background-color: hsl(216 28% 12%);
+        color: hsl(210 25% 94%);
+        font-family: 'Verdana', Geneva, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      main {
+        position: relative;
+        min-height: 100vh;
+        min-height: 100dvh;
+        width: 100%;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        background: radial-gradient(
+          ellipse 70% 55% at 50% 42%,
+          hsl(213 22% 27%) 0%,
+          hsl(214 24% 18%) 55%,
+          hsl(216 28% 12%) 100%
+        );
+      }
+
+      .grid-overlay {
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        opacity: 0.07;
+        background-image:
+          linear-gradient(hsl(210 30% 80%) 1px, transparent 1px),
+          linear-gradient(90deg, hsl(210 30% 80%) 1px, transparent 1px);
+        background-size: 72px 72px;
+        mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, black, transparent);
+        -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, black, transparent);
+      }
+
+      .content {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .logo {
+        height: 30dvh;
+        max-height: 18rem;
+        min-height: 9rem;
+        width: auto;
+        filter: drop-shadow(0 24px 40px rgba(5, 10, 20, 0.55));
+        opacity: 0;
+        transform: translateY(14px);
+        animation: riseIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .brand {
+        margin-top: 2.5rem;
+        font-family: 'Verdana', Geneva, sans-serif;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        line-height: 1;
+        color: hsl(210 25% 94%);
+        font-size: clamp(3.25rem, 13vw, 9rem);
+        opacity: 0;
+        transform: translateY(10px);
+        animation: riseIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+      }
+
+      .divider {
+        margin-top: 2rem;
+        height: 1px;
+        width: 4rem;
+        background-color: hsl(356 78% 52%);
+        transform: scaleX(0);
+        animation: drawLine 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+      }
+
+      .tagline {
+        margin-top: 1.5rem;
+        font-family: 'Verdana', Geneva, sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.4em;
+        color: hsl(212 20% 76%);
+        font-size: clamp(0.8rem, 2.2vw, 1.1rem);
+        opacity: 0;
+        animation: fadeIn 0.35s ease 0.25s forwards;
+      }
+
+      @keyframes riseIn {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes drawLine {
+        to {
+          transform: scaleX(1);
+        }
+      }
+
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .logo,
+        .brand,
+        .divider,
+        .tagline {
+          animation: none;
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <main>
+      <div aria-hidden="true" class="grid-overlay"></div>
+      <div class="content">
+        <img
+          src="./adydem-logo.png"
+          alt="Adydem logo"
+          class="logo"
+        />
+        <h1 class="brand">Adydem</h1>
+        <div class="divider" aria-hidden="true"></div>
+        <p class="tagline">Coming Soon...</p>
+      </div>
+    </main>
   </body>
 </html>
